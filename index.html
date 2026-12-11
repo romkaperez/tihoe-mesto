@@ -46,6 +46,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #oxy .bar i{background:linear-gradient(90deg,#3f7fb8,#9cd3ff)}
 #oxy.low span{color:#ff8a80}
 #note{position:absolute;top:16%;left:50%;transform:translateX(-50%);font-size:24px;text-align:center;color:#f3e9e1;text-shadow:0 0 10px #000,0 0 22px rgba(195,18,27,.6);opacity:0;transition:opacity .4s;white-space:nowrap}
+#note.long{white-space:normal;width:min(720px,92vw);font-size:20px}
 #note.on{opacity:1}
 #goal{position:absolute;top:22px;right:22px;font-size:15px;color:var(--dim);text-align:right;text-shadow:0 2px 6px #000}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(120,0,6,.85) 100%);opacity:0}
@@ -183,7 +184,7 @@ body.mp .mp-only{display:revert!important}
   <div class="ctrl desk-only" data-i="ctrlDesk"></div>
   <div class="ctrl touch-only" data-i="ctrlTouch"></div>
   <p class="hint" data-i="hint"></p>
-  <button id="startBtn" data-i="start"></button>
+  <button id="startBtn" data-i="start"></button><br><button id="ghostBtn" class="btn2" data-i="ghostB"></button>
   <p class="bhint" data-i="browserHint"></p>
   <div id="mpBox"><h3 data-i="mpH"></h3>
     <div class="row"><input id="nick" class="inp" maxlength="14" autocomplete="off"><button id="hostBtn" class="btn2" data-i="hostB"></button></div>
@@ -212,7 +213,7 @@ body.mp .mp-only{display:revert!important}
   <p class="big" style="color:#e9e2d4" data-i="pauseT"></p>
   <p class="stat" data-i="pauseS"></p>
   <p id="volRow" class="mp-only"><span data-i="friendsVol"></span> <input id="vol" type="range" min="0" max="3" step="0.05" value="1"></p>
-  <div class="row"><button id="resumeBtn" data-i="resume"></button><button class="btn2 leaveBtn mp-only" data-i="leave"></button></div>
+  <div class="row"><button id="resumeBtn" data-i="resume"></button><button class="btn2 leaveBtn mp-only" data-i="leave"></button><button id="menuBtn" class="btn2" data-i="menuB" hidden></button></div>
 </div></section>
 
 <section id="over" class="ov" hidden><div class="box">
@@ -249,6 +250,7 @@ uk: {
   ctrlDesk: '<div><kbd>WASD</kbd> рух</div><div><kbd>Миша</kbd> озирнутися</div><div><kbd>Shift</kbd> біг [гучно]</div><div><kbd>C</kbd>/<kbd>Ctrl</kbd> присісти [тихо]</div><div><kbd>Пробіл</kbd> затримати дихання</div><div><kbd>Q</kbd>/<kbd>E</kbd> або <kbd>ЛКМ</kbd>/<kbd>ПКМ</kbd> ритм серця</div><div><kbd>F</kbd> ліхтарик</div><div><kbd>G</kbd> свята вода (одноразова)</div><div><kbd>V</kbd> рація (утримувати) · <kbd>M</kbd> мікрофон для друзів</div><div><kbd>E</kbd> узяти ключ / відчинити двері</div><div><kbd>Мікрофон</kbd> завжди увімкнений: голос і крик чує монстр</div>',
   ctrlTouch: '<div><kbd>Лівий палець</kbd> рух (джойстик)</div><div><kbd>Правий палець</kbd> озирнутися</div><div><kbd>БІГ</kbd> утримувати — біг [гучно]</div><div><kbd>ПРИСІСТИ</kbd> присісти [тихо]</div><div><kbd>ДИХАННЯ</kbd> затримати дихання / видихнути</div><div><kbd>Тап зліва</kbd>/<kbd>справа</kbd> ритм серця</div><div><kbd>ЛІХТАР</kbd> ліхтарик</div><div><kbd>ВОДА</kbd> свята вода</div><div><kbd>РАЦІЯ</kbd> утримувати — рація</div><div><kbd>ДІЯ</kbd> узяти ключ / відчинити двері</div>',
   hint: 'Знайдіть <b>5 ключів</b> на партах у класах — вони відчиняють <b>ворота</b> у дворі. Зі школи на вулицю — через головний або задній вихід.<br>Школа велика: три крила, два поверхи, сходи в переходах між крилами, їдальня в кінці 2 крила.<br>Світла він не боїться — він його не бачить. Завмріть, і він пройде повз. Поворухнетеся поруч — кинеться.<br>Грайте в навушниках.<span class="desk-only"> <kbd>C</kbd> надійніше, ніж <kbd>Ctrl</kbd>: Ctrl+W закриває вкладку.</span><span class="touch-only"> Тримайте телефон горизонтально.</span>',
+  ghostB: 'РЕЖИМ ПРИВИДА', ghostCtl: 'Привид: літаєш крізь стіни (Пробіл — вгору, Ctrl — вниз, Shift — швидко). Людей і монстра видно крізь стіни. E або клік — дивитися очима друга.', ghostExpl: 'Режим привида: вивчай карту. Пробіл — вгору, Ctrl — вниз, Shift — швидко. Монстр тебе не бачить.', specT: 'Очима: ', freeT: 'Вільний політ', noFriends: 'Немає живих друзів', menuB: 'У МЕНЮ',
   start: 'ПОЧАТИ ГРУ', micMsg0: 'Мікрофон завжди увімкнений: монстр чує ваш голос, а крик — на всю школу. Дозвольте доступ до мікрофона у вікні браузера.',
   authors: 'Автори: Роман Переверзев, Олексей Ветрянко, Иларион Морозов, Claude Code', err: 'Не вдалося завантажити Three.js. Перевірте інтернет і оновіть сторінку.',
   pauseT: 'ПАУЗА', pauseS: 'Він усе ще десь поруч...', resume: 'ПРОДОВЖИТИ', overT: 'ВІН ПОЧУВ ТЕБЕ', retry: 'СПРОБУВАТИ ЩЕ', winT: 'ВИ ВРЯТУВАЛИСЯ!',
@@ -281,6 +283,7 @@ ru: {
   ctrlDesk: '<div><kbd>WASD</kbd> движение</div><div><kbd>Мышь</kbd> осмотреться</div><div><kbd>Shift</kbd> бег [громко]</div><div><kbd>C</kbd>/<kbd>Ctrl</kbd> присесть [тихо]</div><div><kbd>Пробел</kbd> задержать дыхание</div><div><kbd>Q</kbd>/<kbd>E</kbd> или <kbd>ЛКМ</kbd>/<kbd>ПКМ</kbd> ритм сердца</div><div><kbd>F</kbd> фонарик</div><div><kbd>G</kbd> святая вода (одноразовая)</div><div><kbd>V</kbd> рация (удерживать) · <kbd>M</kbd> микрофон для друзей</div><div><kbd>E</kbd> взять ключ / открыть дверь</div><div><kbd>Микрофон</kbd> всегда включён: голос и крик слышит монстр</div>',
   ctrlTouch: '<div><kbd>Левый палец</kbd> движение (джойстик)</div><div><kbd>Правый палец</kbd> осмотреться</div><div><kbd>БЕГ</kbd> удерживать — бег [громко]</div><div><kbd>ПРИСЕСТЬ</kbd> присесть [тихо]</div><div><kbd>ДЫХАНИЕ</kbd> задержать дыхание / выдохнуть</div><div><kbd>Тап слева</kbd>/<kbd>справа</kbd> ритм сердца</div><div><kbd>ФОНАРЬ</kbd> фонарик</div><div><kbd>ВОДА</kbd> святая вода</div><div><kbd>РАЦИЯ</kbd> удерживать — рация</div><div><kbd>ДЕЙСТВИЕ</kbd> взять ключ / открыть дверь</div>',
   hint: 'Найдите <b>5 ключей</b> на партах в классах — они открывают <b>ворота</b> во дворе. Из школы на улицу — через главный или задний выход.<br>Школа большая: три крыла, два этажа, лестницы в переходах между крыльями, столовая в конце 2 крыла.<br>Свет ему не страшен — он его не видит. Замрите, и он пройдёт мимо. Шевельнётесь рядом — бросится.<br>Играйте в наушниках.<span class="desk-only"> <kbd>C</kbd> надёжнее, чем <kbd>Ctrl</kbd>: Ctrl+W закрывает вкладку.</span><span class="touch-only"> Держите телефон горизонтально.</span>',
+  ghostB: 'РЕЖИМ ПРИЗРАКА', ghostCtl: 'Призрак: летаешь сквозь стены (Пробел — вверх, Ctrl — вниз, Shift — быстро). Людей и монстра видно сквозь стены. E или клик — смотреть глазами друга.', ghostExpl: 'Режим призрака: изучай карту. Пробел — вверх, Ctrl — вниз, Shift — быстро. Монстр тебя не видит.', specT: 'Глазами: ', freeT: 'Свободный полёт', noFriends: 'Нет живых друзей', menuB: 'В МЕНЮ',
   start: 'НАЧАТЬ ИГРУ', micMsg0: 'Микрофон всегда включён: монстр слышит ваш голос, а крик — на всю школу. Разрешите доступ к микрофону в окне браузера.',
   authors: 'Авторы: Роман Переверзев, Олексей Ветрянко, Иларион Морозов, Claude Code', err: 'Не удалось загрузить Three.js. Проверьте интернет и обновите страницу.',
   pauseT: 'ПАУЗА', pauseS: 'Он всё ещё где-то рядом...', resume: 'ПРОДОЛЖИТЬ', overT: 'ОН УСЛЫШАЛ ТЕБЯ', retry: 'ПОПРОБОВАТЬ СНОВА', winT: 'ВЫ СПАСЛИСЬ!',
@@ -313,6 +316,7 @@ en: {
   ctrlDesk: '<div><kbd>WASD</kbd> move</div><div><kbd>Mouse</kbd> look around</div><div><kbd>Shift</kbd> run [loud]</div><div><kbd>C</kbd>/<kbd>Ctrl</kbd> crouch [quiet]</div><div><kbd>Space</kbd> hold your breath</div><div><kbd>Q</kbd>/<kbd>E</kbd> or <kbd>LMB</kbd>/<kbd>RMB</kbd> heartbeat rhythm</div><div><kbd>F</kbd> flashlight</div><div><kbd>G</kbd> holy water (single use)</div><div><kbd>V</kbd> radio (hold) · <kbd>M</kbd> mic for friends</div><div><kbd>E</kbd> take key / open door</div><div><kbd>Microphone</kbd> always on: the monster hears your voice and shouts</div>',
   ctrlTouch: '<div><kbd>Left thumb</kbd> move (joystick)</div><div><kbd>Right thumb</kbd> look around</div><div><kbd>RUN</kbd> hold — run [loud]</div><div><kbd>CROUCH</kbd> crouch [quiet]</div><div><kbd>BREATH</kbd> hold breath / exhale</div><div><kbd>Tap left</kbd>/<kbd>right</kbd> heartbeat rhythm</div><div><kbd>LIGHT</kbd> flashlight</div><div><kbd>WATER</kbd> holy water</div><div><kbd>RADIO</kbd> hold — radio</div><div><kbd>ACTION</kbd> take key / open door</div>',
   hint: 'Find <b>5 keys</b> on the desks in the classrooms: they open the <b>gates</b> in the yard. Out of the school through the front or back exit.<br>The school is big: three wings, two floors, stairs in the passages between the wings, the canteen at the end of wing 2.<br>Light does not scare him — he cannot see it. Freeze and he walks past. Move close to him and he lunges.<br>Play with headphones.<span class="desk-only"> <kbd>C</kbd> is safer than <kbd>Ctrl</kbd>: Ctrl+W closes the tab.</span><span class="touch-only"> Hold the phone horizontally.</span>',
+  ghostB: 'GHOST MODE', ghostCtl: 'Ghost: fly through walls (Space up, Ctrl down, Shift fast). People and the monster show through walls. E or click to see through a friend\'s eyes.', ghostExpl: 'Ghost mode: explore the map. Space up, Ctrl down, Shift fast. The monster cannot see you.', specT: 'Watching: ', freeT: 'Free flight', noFriends: 'No living friends', menuB: 'MENU',
   start: 'START GAME', micMsg0: 'The microphone is always on: the monster hears your voice, and a shout carries through the whole school. Allow microphone access in the browser prompt.',
   authors: 'Authors: Roman Pereverziev, Oleksii Vetrianko, Ilarion Morozov, Claude Code', err: 'Could not load Three.js. Check your internet connection and reload the page.',
   pauseT: 'PAUSED', pauseS: 'He is still somewhere nearby...', resume: 'RESUME', overT: 'HE HEARD YOU', retry: 'TRY AGAIN', winT: 'YOU ESCAPED!',
@@ -1504,10 +1508,43 @@ function emit(r, l) {
   if (P.ghost) return;
   if (NET.on && !NET.host) NET.noise(r); if (r >= NZ.imp || NZ.impT <= 0) { NZ.src.set(P.pos.x, 0, P.pos.z); NZ.srcLv = P.lv; } NZ.imp = Math.max(NZ.imp, r); NZ.impL = Math.max(NZ.impL, l); NZ.impT = 0.35; }
 let noteTimer = 0;
-function note(text, dur = 2.6) { const n = $('note'); n.textContent = text; n.classList.add('on'); noteTimer = dur; }
+function note(text, dur = 2.6) { const n = $('note'); n.textContent = text; n.classList.toggle('long', text.length > 60); n.classList.add('on'); noteTimer = dur; }
 
 // ======================= PLAYER =======================
+// a ghost flies where it looks, through walls and floors, or rides along behind a living friend's eyes
+function ghostFriends() { return NET.on ? [...NET.ps.values()].filter(r => r.inGame && !r.dead && r.mdl) : []; }
+function ghostCycle() {
+  const fr = ghostFriends(); if (!fr.length) { G.specR = null; flash.intensity = flashOn ? 1.7 : 0; note(tr(NET.on ? 'noFriends' : 'freeT'), 2); return; }
+  const i = G.specR ? fr.indexOf(G.specR) + 1 : 0;
+  if (i >= fr.length) { G.specR = null; flash.intensity = flashOn ? 1.7 : 0; note(tr('freeT'), 2); }
+  else { G.specR = fr[i]; G.specP = fr[i].pitch || 0; note(tr('specT') + fr[i].name, 2.5); }
+}
+function ghostMove(dt) {
+  NZ.moveR = NZ.moveL = 0; P.inWater = false; P.mode = 'still'; P.moved = false; P.shake = 0;
+  const r = G.specR;
+  if (r && (!r.inGame || r.dead || !NET.inGame)) { G.specR = null; flash.intensity = flashOn ? 1.7 : 0; note(tr('freeT'), 2); }
+  if (G.specR) {
+    flash.intensity = 0;
+    G.specP = lerp(G.specP, r.pitch || 0, Math.min(1, dt * 12));
+    P.pos.copy(r.pos); P.lv = r.lv; P.yaw = r.yaw; P.pitch = G.specP; P.camY = P.pos.y;
+    camera.position.set(r.pos.x, r.pos.y + (r.cr ? EYE_CROUCH : EYE), r.pos.z); camera.rotation.set(G.specP, r.yaw, 0);
+    return;
+  }
+  let ix = (input.KeyD ? 1 : 0) - (input.KeyA ? 1 : 0), iz = (input.KeyW ? 1 : 0) - (input.KeyS ? 1 : 0);
+  if (T.jx || T.jy) { ix = T.jx; iz = -T.jy; }
+  const up = (input.Space ? 1 : 0) - (input.ControlLeft || input.ControlRight || input.KeyC ? 1 : 0);
+  const spd = input.ShiftLeft || input.ShiftRight ? 14 : 6, cp = Math.cos(P.pitch);
+  const fx = -Math.sin(P.yaw) * cp, fy = Math.sin(P.pitch), fz = -Math.cos(P.yaw) * cp, rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
+  const k = Math.min(1, dt * 8);
+  P.vx = lerp(P.vx, (fx * iz + rx * ix) * spd, k); P.vz = lerp(P.vz, (fz * iz + rz * ix) * spd, k); P.vy = lerp(P.vy || 0, (fy * iz + up) * spd, k);
+  P.pos.x = clamp(P.pos.x + P.vx * dt, YD.x0 - 15, YD.x1 + 15); P.pos.z = clamp(P.pos.z + P.vz * dt, YD.z0 - 15, YD.z1 + 15);
+  P.pos.y = clamp(P.pos.y + P.vy * dt, -1.2 - EYE + 0.3, FH * 2 + 12);
+  P.lv = P.pos.y + 0.5 >= FH ? 1 : 0; P.camY = P.pos.y; P.h = EYE;
+  camera.position.set(P.pos.x, P.pos.y + EYE + Math.sin(performance.now() / 700) * 0.04, P.pos.z);
+  camera.rotation.set(P.pitch, P.yaw, 0);
+}
 function updatePlayer(dt) {
+  if (P.ghost) { ghostMove(dt); return; }
   const crouch = input.ControlLeft || input.ControlRight || P.crouchToggle;
   let ix = (input.KeyD ? 1 : 0) - (input.KeyA ? 1 : 0), iz = (input.KeyW ? 1 : 0) - (input.KeyS ? 1 : 0), mag = 1;
   if (T.jx || T.jy) { ix = T.jx; iz = -T.jy; mag = clamp(Math.hypot(ix, iz), 0, 1); }
@@ -2171,7 +2208,8 @@ function becomeGhost() {
   SND.tear({ x: P.pos.x, y: P.pos.y + 1, z: P.pos.z });
   G.state = 'play'; P.ghost = true; B.active = false; T.breath = false;
   document.body.classList.add('ghost', 'playing'); $('hud').hidden = false; $('vig').style.opacity = 0; $('scare').classList.remove('on');
-  note(tr('ghost'), 5);
+  G.specR = null; P.vy = 0;
+  note(tr('ghost'), 4); setTimeout(() => { if (P.ghost && G.state === 'play') note(tr('ghostCtl'), 7); }, 4000);
 }
 function showOver() {
   G.state = 'over'; NET.inGame = false; document.body.classList.remove('playing', 'ghost');
@@ -2214,7 +2252,7 @@ function makeWorld() {
   };
 }
 function resetGame(w = makeWorld(), slot = 0) {
-  P.pos.set(EXIT_X + (NET.on ? (slot - 1.5) * 0.8 : 0), 0, 1.6); P.lv = 0; P.camY = null; P.inWater = false; P.yaw = Math.PI / 2; P.pitch = 0; P.vx = P.vz = 0; P.keys = 0; P.water = 0; P.ghost = false; P.crouchToggle = false; P.h = EYE; P.shake = 0;
+  P.pos.set(EXIT_X + (NET.on ? (slot - 1.5) * 0.8 : 0), 0, 1.6); P.lv = 0; P.camY = null; P.inWater = false; P.yaw = Math.PI / 2; P.pitch = 0; P.vx = P.vz = 0; P.keys = 0; P.water = 0; P.ghost = false; G.explore = false; G.specR = null; P.vy = 0; P.crouchToggle = false; P.h = EYE; P.shake = 0;
   document.body.classList.remove('ghost');
   for (const k in input) input[k] = false;
   Object.assign(MON, { job: 0, state: 'patrol', path: [], goal: null, wait: 2, plates: 0, timer: 0, speed: 0, duck: 0, planT: 0, replan: false, heard: null, hsrc: null, searchN: 0, stuckN: 0, deafT: 0 });
@@ -2246,7 +2284,7 @@ function resetGame(w = makeWorld(), slot = 0) {
 }
 function lock() { try { const p = renderer.domElement.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 function begin() {
-  initAudio(); resetGame();
+  initAudio(); resetGame(); $('menuBtn').hidden = true;
   if (!MIC.on && !MIC.denied) enableMic().then(micAfterOn).catch(micFailed);
   if (!TOUCH) { lock(); return; }
   try {
@@ -2257,6 +2295,17 @@ function begin() {
 function toggleFlash() { flashOn = !flashOn; flash.intensity = flashOn ? 1.7 : 0; SND.click(); }
 function pauseGame() { if (G.state !== 'play') return; G.paused = true; for (const k in input) input[k] = false; T.jx = T.jy = 0; T.stick = T.look = null; $('stick').style.display = 'none'; $('pause').hidden = false; }
 const again = () => { if (NET.on) NET.startGame(); else begin(); };
+function beginGhost() {
+  begin(); P.ghost = true; G.explore = true; G.specR = null; B.active = false; T.breath = false;
+  document.body.classList.add('ghost'); $('menuBtn').hidden = false; note(tr('ghostExpl'), 6);
+}
+function toTitle() {
+  G.state = 'title'; G.paused = false; P.ghost = false; G.explore = false; G.specR = null;
+  ['over', 'win', 'pause', 'lobby'].forEach(id => $(id).hidden = true); $('hud').hidden = true; $('title').hidden = false; $('menuBtn').hidden = true;
+  document.body.classList.remove('playing', 'ghost'); document.exitPointerLock && document.exitPointerLock();
+  flash.intensity = flashOn ? 1.7 : 0; camera.position.set(EXIT_X, EYE, 1.6); camera.rotation.set(0.02, Math.PI / 2, 0);
+}
+$('ghostBtn').onclick = beginGhost; $('menuBtn').onclick = toTitle;
 $('startBtn').onclick = begin; $('retryBtn').onclick = again; $('againBtn').onclick = again;
 $('resumeBtn').onclick = () => { $('pause').hidden = true; G.paused = false; if (!TOUCH) lock(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden && !NET.on) pauseGame(); });
@@ -2277,12 +2326,13 @@ addEventListener('keydown', e => {
   else if (e.code === 'KeyG') useWater();
   else if (e.code === 'KeyM' && NET.on) setMute(!NET.muted);
   else if (e.code === 'KeyQ') beatPress(0);
-  else if (e.code === 'KeyE') { if (B.active) beatPress(1); else interact(); }
+  else if (e.code === 'KeyE') { if (P.ghost && G.state === 'play') ghostCycle(); else if (B.active) beatPress(1); else interact(); }
 });
 addEventListener('keyup', e => { input[e.code] = false; });
 addEventListener('blur', () => { for (const k in input) input[k] = false; });
 addEventListener('contextmenu', e => { if (G.state === 'play') e.preventDefault(); });
 addEventListener('mousedown', e => {
+  if (!TOUCH && P.ghost && G.state === 'play' && !G.paused && e.button === 0 && document.pointerLockElement === renderer.domElement) { ghostCycle(); return; }
   if (TOUCH || G.state !== 'play' || G.paused || !B.active) return;
   if (e.button === 0) beatPress(0); else if (e.button === 2) beatPress(1);
 });
@@ -2615,6 +2665,7 @@ function ensureModel(r) {
   mesh_(arms[1], new THREE.CylinderGeometry(0.025, 0.03, 0.16, 8), mats[2], 0, -0.5, 0);   // the flashlight in the right hand
   const light = new THREE.SpotLight(0xfff1d6, 0, 18, 0.42, 0.5, 1.4); light.position.set(0.25, 0.45, -0.12); torso.add(light); torso.add(light.target);
   const lab = makeLabel(r.name, col); lab.position.y = 1.72; g.add(lab);
+  g.traverse(o => { if (o.isMesh) o.renderOrder = 6; }); lab.material.depthTest = false; lab.renderOrder = 7;
   scene.add(g); r.mdl = { g, body, hip, legs, arms, torso, head, mats, light, lab, name: r.name, col, ghost: false, ph: 0, cr: 0, spd: 0 };
 }
 // the kid's pose: walk or run (legs and arms swing with speed), crouch (hips down, knees bent, leaning forward),
@@ -2644,6 +2695,15 @@ function animKid(m, dt, spd, cr, pitch, caughtT, ghost) {
     m.head.rotation.x = Math.sin(caughtT * 19) * 0.4 * u;
   }
 }
+function xray(mats, on, hex) {
+  mats.forEach(x => { x.depthTest = !on; if (x.emissive) { if (x.userData.em0 == null) x.userData.em0 = x.emissive.getHex(); x.emissive.setHex(on ? hex : x.userData.em0); } x.needsUpdate = true; });
+}
+let monX = null;
+function monXray() {
+  const on = P.ghost && G.state === 'play';
+  if (!monX) { monX = { on: false, mats: [] }; MR.g.traverse(o => { if (o.isMesh) { o.renderOrder = 6; [].concat(o.material).forEach(m => { if (!monX.mats.includes(m)) monX.mats.push(m); }); } }); }
+  if (monX.on !== on) { monX.on = on; xray(monX.mats, on, 0x5a0808); }
+}
 function updRemote(r, dt) {
   r.impT -= dt;
   if (r.dieT > 0) { r.dieT -= dt; if (r.dieT <= 0) { r.dieT = 0; SND.rclick(0.6); } }   // the radio dies with a click
@@ -2664,7 +2724,9 @@ function updRemote(r, dt) {
     SND.tear({ x: r.pos.x, y: r.pos.y + 1, z: r.pos.z }); m.g.visible = false;
   }
   if (!r.dead) r.torn = false;
-  m.g.visible = ghost ? P.ghost : !(r.dead && r.torn);
+  m.g.visible = (ghost ? P.ghost : !(r.dead && r.torn)) && !(P.ghost && G.specR === r);
+  const xr = P.ghost && !r.dead;
+  if (m.xr !== xr) { m.xr = xr; xray(m.mats, xr, 0x24406a); }
   animKid(m, dt, spd, r.cr, r.pitch, caughtT, ghost);
   m.light.intensity = r.fl && !r.dead ? 1.3 : 0;
   // footsteps of friends: running is loud, walking soft, crouching silent
@@ -2928,6 +2990,7 @@ function logic(dt, t) {
   else if (G.state === 'dying') { updateDying(dt, t); if (NET.on) monTick(dt); }
   else if (G.state === 'escape') updateEscape(dt);
   if (NET.on) NET.update(dt);
+  monXray();
   if (!G.paused || NET.on) { updateOutside(dt); updateWater(t); animateMonster(dt, t); updateLights(dt); updateDoors(dt); animKeys(t); updateGore(dt); }
 }
 function frame(nowMs) {
