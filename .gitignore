@@ -1,0 +1,4 @@
+# only the game itself is published
+*
+!index.html
+!.gitignore
