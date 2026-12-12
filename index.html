@@ -2457,10 +2457,10 @@ function micLevel(dt) {
   if (db < MIC.base + 4) MIC.base = lerp(MIC.base, db, Math.min(1, dt * 0.3));
   MIC.base = clamp(MIC.base, -68, -30);
   // a sound must last: a voice 0.25 s, a shout 0.4 s; short rustles and clicks are ignored
-  const raw = clamp((db - MIC.base - 14) / 24, 0, 1);
+  const raw = clamp((db - MIC.base - 10) / 20, 0, 1);
   MIC.vT = raw > 0.12 ? MIC.vT + dt : Math.max(0, MIC.vT - dt * 2);
-  MIC.sT = db - MIC.base > 40 ? MIC.sT + dt : Math.max(0, MIC.sT - dt * 2);
-  return MIC.vT >= 0.25 ? raw : 0;
+  MIC.sT = db - MIC.base > 34 ? MIC.sT + dt : Math.max(0, MIC.sT - dt * 2);
+  return MIC.vT >= 0.2 ? raw : 0;
 }
 const micShout = () => MIC.on && MIC.calib <= 0 && MIC.sT >= 0.4;   // far above the room's background (normal voice is ~+20..+30 dB)
 function outDb() {
@@ -2481,7 +2481,7 @@ function updateMic(dt) {
   const shout = micShout();
   MIC.lvl = Math.max(shout ? 1 : Math.min(L, 0.8), MIC.lvl - dt * 1.5);
   if (L > 0.12 || shout) {
-    emit(shout ? 999 : 3 + L * 16, shout ? 100 : 15 + L * 55);   // voice ~up to 18 m, shout = whole school
+    emit(shout ? 999 : 5 + L * 22, shout ? 100 : 25 + L * 60);   // voice ~up to 27 m, shout = whole school
     if (shout && MIC.cd <= 0) { MIC.cd = 3; note(tr('shout'), 2); }
   }
   if (MIC.on) {
@@ -2598,14 +2598,35 @@ async function setupVoiceOut() {
 function linkVoice() {
   if (!A.voiceG || !MIC.stream || A.voiceStream === MIC.stream) return;
   if (A.voiceSrc) A.voiceSrc.disconnect();
-  const s = A.ctx.createMediaStreamSource(MIC.stream), hp = A.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 100;
+  const C0 = A.ctx, s = C0.createMediaStreamSource(MIC.stream), hp = C0.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 120; hp.Q.value = 0.9;
+  // mains hum (50 Hz and its overtones) and the game's own low drone leaking from the speakers are cut out
+  let tail = hp;
+  for (const f of [50, 100, 150, 200, 250]) { const n = C0.createBiquadFilter(); n.type = 'notch'; n.frequency.value = f; n.Q.value = 12; tail.connect(n); tail = n; }
+  const lp = C0.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7500; tail.connect(lp);
+  VG.floor = null;
   // the raw microphone is quiet (no automatic gain, so the monster hears honestly): friends get it boosted and evened out
   if (!A.voiceComp) {
     const C = A.ctx; A.voicePre = C.createGain(); A.voicePre.gain.value = 4;
     A.voiceComp = C.createDynamicsCompressor(); A.voiceComp.threshold.value = -32; A.voiceComp.knee.value = 10; A.voiceComp.ratio.value = 8; A.voiceComp.attack.value = 0.003; A.voiceComp.release.value = 0.25;
-    const mk = C.createGain(); mk.gain.value = 1.6; A.voicePre.connect(A.voiceComp); A.voiceComp.connect(mk); mk.connect(A.voiceG);
+    const mk = C.createGain(); mk.gain.value = 1.6; A.voicePre.connect(A.voiceComp); A.voiceComp.connect(mk);
+    A.voiceGate = C.createGain(); A.voiceGate.gain.value = 1; mk.connect(A.voiceGate); A.voiceGate.connect(A.voiceG);   // noise gate
   }
-  s.connect(hp); hp.connect(A.voicePre); A.voiceSrc = s; A.voiceStream = MIC.stream;
+  s.connect(hp); lp.connect(A.voicePre); A.voiceSrc = s; A.voiceStream = MIC.stream;
+}
+// noise gate for the voice chat: while you are silent friends get almost nothing (no hiss, no hum, no fan),
+// it opens within ~10 ms when you speak and stays open a moment after, so words are not cut
+const VG = { floor: null, hold: 0, open: 1, buf: null };
+function updateGate(dt) {
+  if (!A.voiceGate || !MIC.on || !MIC.an) return;
+  if (!VG.buf || VG.buf.length !== MIC.an.fftSize) VG.buf = new Float32Array(MIC.an.fftSize);
+  MIC.an.getFloatTimeDomainData(VG.buf);
+  let s = 0; for (let i = 0; i < VG.buf.length; i++) s += VG.buf[i] * VG.buf[i];
+  const db = 10 * Math.log10(s / VG.buf.length + 1e-10);
+  if (VG.floor === null) VG.floor = db;
+  VG.floor = clamp(lerp(VG.floor, db, Math.min(1, dt * (db < VG.floor ? 3 : 0.05))), -85, -35);   // the room's background: drops fast, rises slowly
+  VG.hold = db > VG.floor + 9 ? 0.4 : Math.max(0, VG.hold - dt);
+  const tgt = VG.hold > 0 ? 1 : 0.05;
+  if (tgt !== VG.open) { VG.open = tgt; A.voiceGate.gain.setTargetAtTime(tgt, A.ctx.currentTime, tgt === 1 ? 0.008 : 0.09); }
 }
 function setMute(m) { NET.muted = m; if (A.voiceG) A.voiceG.gain.value = m ? 0 : 1; $('tMute').classList.toggle('on', m); }
 // a friend's voice: heard in 3D where they stand (muffled through walls), over the radio while they hold V,
@@ -3024,7 +3045,7 @@ function logic(dt, t) {
   }
   else if (G.state === 'dying') { updateDying(dt, t); if (NET.on) monTick(dt); }
   else if (G.state === 'escape') updateEscape(dt);
-  if (NET.on) NET.update(dt);
+  if (NET.on) { NET.update(dt); updateGate(dt); }
   monXray();
   if (!G.paused || NET.on) { updateOutside(dt); updateWater(t); animateMonster(dt, t); updateLights(dt); updateDoors(dt); animKeys(t); updateGore(dt); }
 }
