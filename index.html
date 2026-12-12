@@ -175,7 +175,7 @@ body.mp .mp-only{display:revert!important}
 </div>
 <button class="tbtn" id="tPause" aria-label="Пауза">II</button>
 <div id="rot" hidden data-i="rot"></div>
-<div id="ghostTint"></div><div id="splashFx"></div><div id="vig"></div><div id="scare"></div><div id="white"></div>
+<div id="fps" hidden style="position:fixed;right:8px;bottom:8px;z-index:50;font:13px monospace;color:#cfe;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:3px;pointer-events:none"></div><div id="ghostTint"></div><div id="splashFx"></div><div id="vig"></div><div id="scare"></div><div id="white"></div>
 
 <section id="title" class="ov"><div class="box">
   <div id="lang"><button data-l="uk">УКР</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
@@ -184,6 +184,8 @@ body.mp .mp-only{display:revert!important}
   <div class="ctrl desk-only" data-i="ctrlDesk"></div>
   <div class="ctrl touch-only" data-i="ctrlTouch"></div>
   <p class="hint" data-i="hint"></p>
+  <p class="gfxRow" style="margin:12px 0 4px"><span data-i="gfxL"></span><select class="gfxSel" style="font:16px Oswald,sans-serif;min-height:40px;background:#111;color:#f1ece2;border:1px solid #47443e;border-radius:4px;padding:4px 10px;margin-left:8px"><option value="low" data-i="gfxLow"></option><option value="mid" data-i="gfxMid"></option><option value="high" data-i="gfxHigh"></option></select></p>
+  <p id="gpuWarn" class="hint" data-i="gpuSoft" hidden style="color:#ff8a80"></p>
   <button id="startBtn" data-i="start"></button><br><button id="ghostBtn" class="btn2" data-i="ghostB"></button>
   <p class="bhint" data-i="browserHint"></p>
   <div id="mpBox"><h3 data-i="mpH"></h3>
@@ -212,6 +214,7 @@ body.mp .mp-only{display:revert!important}
 <section id="pause" class="ov" hidden><div class="box">
   <p class="big" style="color:#e9e2d4" data-i="pauseT"></p>
   <p class="stat" data-i="pauseS"></p>
+  <p class="gfxRow"><span data-i="gfxL"></span><select class="gfxSel" style="font:16px Oswald,sans-serif;min-height:40px;background:#111;color:#f1ece2;border:1px solid #47443e;border-radius:4px;padding:4px 10px;margin-left:8px"><option value="low" data-i="gfxLow"></option><option value="mid" data-i="gfxMid"></option><option value="high" data-i="gfxHigh"></option></select></p>
   <p id="volRow" class="mp-only"><span data-i="friendsVol"></span> <input id="vol" type="range" min="0" max="3" step="0.05" value="1"></p>
   <div class="row"><button id="resumeBtn" data-i="resume"></button><button class="btn2 leaveBtn mp-only" data-i="leave"></button><button id="menuBtn" class="btn2" data-i="menuB" hidden></button></div>
 </div></section>
@@ -251,6 +254,8 @@ uk: {
   ctrlTouch: '<div><kbd>Лівий палець</kbd> рух (джойстик)</div><div><kbd>Правий палець</kbd> озирнутися</div><div><kbd>БІГ</kbd> утримувати — біг [гучно]</div><div><kbd>ПРИСІСТИ</kbd> присісти [тихо]</div><div><kbd>ДИХАННЯ</kbd> затримати дихання / видихнути</div><div><kbd>Тап зліва</kbd>/<kbd>справа</kbd> ритм серця</div><div><kbd>ЛІХТАР</kbd> ліхтарик</div><div><kbd>ВОДА</kbd> свята вода</div><div><kbd>РАЦІЯ</kbd> утримувати — рація</div><div><kbd>ДІЯ</kbd> узяти ключ / відчинити двері</div>',
   hint: 'Знайдіть <b>5 ключів</b> на партах у класах — вони відчиняють <b>ворота</b> у дворі. Зі школи на вулицю — через головний або задній вихід.<br>Школа велика: три крила, два поверхи, сходи в переходах між крилами, їдальня в кінці 2 крила.<br>Світла він не боїться — він його не бачить. Завмріть, і він пройде повз. Поворухнетеся поруч — кинеться.<br>Грайте в навушниках.<span class="desk-only"> <kbd>C</kbd> надійніше, ніж <kbd>Ctrl</kbd>: Ctrl+W закриває вкладку.</span><span class="touch-only"> Тримайте телефон горизонтально.</span>',
   ghostB: 'РЕЖИМ ПРИВИДА', ghostCtl: 'Привид: літаєш крізь стіни (Пробіл — вгору, Ctrl — вниз, Shift — швидко). Людей і монстра видно крізь стіни. E або клік — дивитися очима друга.', ghostExpl: 'Режим привида: вивчай карту. Пробіл — вгору, Ctrl — вниз, Shift — швидко. Монстр тебе не бачить.', specT: 'Очима: ', freeT: 'Вільний політ', noFriends: 'Немає живих друзів', menuB: 'У МЕНЮ',
+  gpuSoft: 'Браузер малює гру без відеокарти, тому вона гальмує. Увімкніть апаратне прискорення (Chrome: Налаштування → Система → «Використовувати графічне прискорення») і перезапустіть браузер, або грайте в exe.',
+  gfxL: 'Графіка:', gfxLow: 'Низька (слабкий ПК)', gfxMid: 'Середня', gfxHigh: 'Висока',
   start: 'ПОЧАТИ ГРУ', micMsg0: 'Мікрофон завжди увімкнений: монстр чує ваш голос, а крик — на всю школу. Дозвольте доступ до мікрофона у вікні браузера.',
   authors: 'Автори: Роман Переверзев, Олексей Ветрянко, Иларион Морозов, Claude Code', err: 'Не вдалося завантажити Three.js. Перевірте інтернет і оновіть сторінку.',
   pauseT: 'ПАУЗА', pauseS: 'Він усе ще десь поруч...', resume: 'ПРОДОВЖИТИ', overT: 'ВІН ПОЧУВ ТЕБЕ', retry: 'СПРОБУВАТИ ЩЕ', winT: 'ВИ ВРЯТУВАЛИСЯ!',
@@ -284,6 +289,8 @@ ru: {
   ctrlTouch: '<div><kbd>Левый палец</kbd> движение (джойстик)</div><div><kbd>Правый палец</kbd> осмотреться</div><div><kbd>БЕГ</kbd> удерживать — бег [громко]</div><div><kbd>ПРИСЕСТЬ</kbd> присесть [тихо]</div><div><kbd>ДЫХАНИЕ</kbd> задержать дыхание / выдохнуть</div><div><kbd>Тап слева</kbd>/<kbd>справа</kbd> ритм сердца</div><div><kbd>ФОНАРЬ</kbd> фонарик</div><div><kbd>ВОДА</kbd> святая вода</div><div><kbd>РАЦИЯ</kbd> удерживать — рация</div><div><kbd>ДЕЙСТВИЕ</kbd> взять ключ / открыть дверь</div>',
   hint: 'Найдите <b>5 ключей</b> на партах в классах — они открывают <b>ворота</b> во дворе. Из школы на улицу — через главный или задний выход.<br>Школа большая: три крыла, два этажа, лестницы в переходах между крыльями, столовая в конце 2 крыла.<br>Свет ему не страшен — он его не видит. Замрите, и он пройдёт мимо. Шевельнётесь рядом — бросится.<br>Играйте в наушниках.<span class="desk-only"> <kbd>C</kbd> надёжнее, чем <kbd>Ctrl</kbd>: Ctrl+W закрывает вкладку.</span><span class="touch-only"> Держите телефон горизонтально.</span>',
   ghostB: 'РЕЖИМ ПРИЗРАКА', ghostCtl: 'Призрак: летаешь сквозь стены (Пробел — вверх, Ctrl — вниз, Shift — быстро). Людей и монстра видно сквозь стены. E или клик — смотреть глазами друга.', ghostExpl: 'Режим призрака: изучай карту. Пробел — вверх, Ctrl — вниз, Shift — быстро. Монстр тебя не видит.', specT: 'Глазами: ', freeT: 'Свободный полёт', noFriends: 'Нет живых друзей', menuB: 'В МЕНЮ',
+  gpuSoft: 'Браузер рисует игру без видеокарты, поэтому она тормозит. Включите аппаратное ускорение (Chrome: Настройки → Система → «Использовать графическое ускорение») и перезапустите браузер, или играйте в exe.',
+  gfxL: 'Графика:', gfxLow: 'Низкая (слабый ПК)', gfxMid: 'Средняя', gfxHigh: 'Высокая',
   start: 'НАЧАТЬ ИГРУ', micMsg0: 'Микрофон всегда включён: монстр слышит ваш голос, а крик — на всю школу. Разрешите доступ к микрофону в окне браузера.',
   authors: 'Авторы: Роман Переверзев, Олексей Ветрянко, Иларион Морозов, Claude Code', err: 'Не удалось загрузить Three.js. Проверьте интернет и обновите страницу.',
   pauseT: 'ПАУЗА', pauseS: 'Он всё ещё где-то рядом...', resume: 'ПРОДОЛЖИТЬ', overT: 'ОН УСЛЫШАЛ ТЕБЯ', retry: 'ПОПРОБОВАТЬ СНОВА', winT: 'ВЫ СПАСЛИСЬ!',
@@ -317,6 +324,8 @@ en: {
   ctrlTouch: '<div><kbd>Left thumb</kbd> move (joystick)</div><div><kbd>Right thumb</kbd> look around</div><div><kbd>RUN</kbd> hold — run [loud]</div><div><kbd>CROUCH</kbd> crouch [quiet]</div><div><kbd>BREATH</kbd> hold breath / exhale</div><div><kbd>Tap left</kbd>/<kbd>right</kbd> heartbeat rhythm</div><div><kbd>LIGHT</kbd> flashlight</div><div><kbd>WATER</kbd> holy water</div><div><kbd>RADIO</kbd> hold — radio</div><div><kbd>ACTION</kbd> take key / open door</div>',
   hint: 'Find <b>5 keys</b> on the desks in the classrooms: they open the <b>gates</b> in the yard. Out of the school through the front or back exit.<br>The school is big: three wings, two floors, stairs in the passages between the wings, the canteen at the end of wing 2.<br>Light does not scare him — he cannot see it. Freeze and he walks past. Move close to him and he lunges.<br>Play with headphones.<span class="desk-only"> <kbd>C</kbd> is safer than <kbd>Ctrl</kbd>: Ctrl+W closes the tab.</span><span class="touch-only"> Hold the phone horizontally.</span>',
   ghostB: 'GHOST MODE', ghostCtl: 'Ghost: fly through walls (Space up, Ctrl down, Shift fast). People and the monster show through walls. E or click to see through a friend\'s eyes.', ghostExpl: 'Ghost mode: explore the map. Space up, Ctrl down, Shift fast. The monster cannot see you.', specT: 'Watching: ', freeT: 'Free flight', noFriends: 'No living friends', menuB: 'MENU',
+  gpuSoft: 'Your browser is drawing the game without the graphics card, so it lags. Turn on hardware acceleration (Chrome: Settings → System → "Use graphics acceleration") and restart the browser, or play the exe.',
+  gfxL: 'Graphics:', gfxLow: 'Low (weak PC)', gfxMid: 'Medium', gfxHigh: 'High',
   start: 'START GAME', micMsg0: 'The microphone is always on: the monster hears your voice, and a shout carries through the whole school. Allow microphone access in the browser prompt.',
   authors: 'Authors: Roman Pereverziev, Oleksii Vetrianko, Ilarion Morozov, Claude Code', err: 'Could not load Three.js. Check your internet connection and reload the page.',
   pauseT: 'PAUSED', pauseS: 'He is still somewhere nearby...', resume: 'RESUME', overT: 'HE HEARD YOU', retry: 'TRY AGAIN', winT: 'YOU ESCAPED!',
@@ -362,7 +371,10 @@ const TOUCH = matchMedia('(pointer: coarse)').matches || location.hash === '#tou
 if (TOUCH) {
   document.body.classList.add('touch');
 }
-const renderer = new THREE.WebGLRenderer({ antialias: !TOUCH });
+const renderer = new THREE.WebGLRenderer({ antialias: !TOUCH, powerPreference: 'high-performance' });
+// which chip draws the game; a software renderer means the browser is not using the graphics card at all
+const GPU = (() => { try { const gl = renderer.getContext(), ex = gl.getExtension('WEBGL_debug_renderer_info'); return String(ex ? gl.getParameter(ex.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) { return '?'; } })();
+const GPU_SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(GPU);
 renderer.setPixelRatio(Math.min(devicePixelRatio, TOUCH ? 1 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -2277,6 +2289,7 @@ function resetGame(w = makeWorld(), slot = 0) {
   G.state = 'play'; G.paused = false; G.start = performance.now();
   if (!G.compiled) { G.compiled = true; try { renderer.compile(scene, camera); } catch (e) {} }   // build every shader now, not on first sight
   note(tr('begin'), 3);
+  if (GPU_SOFT) setTimeout(() => { if (G.state === 'play') note(tr('gpuSoft'), 9); }, 3200);
 }
 function lock() { try { const p = renderer.domElement.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 function begin() {
@@ -2317,6 +2330,7 @@ addEventListener('keydown', e => {
   if (GAME_KEYS.includes(e.code)) e.preventDefault();
   input[e.code] = true;
   if (e.repeat) return;
+  if (e.code === 'F3') { e.preventDefault(); $('fps').hidden = !$('fps').hidden; }
   if (e.code === 'KeyF') toggleFlash();
   else if (e.code === 'KeyC') P.crouchToggle = !P.crouchToggle;
   else if (e.code === 'KeyG') useWater();
@@ -2963,6 +2977,25 @@ document.querySelectorAll('.leaveBtn').forEach(b => b.onclick = () => location.r
 $('vol').oninput = e => { if (A.ctx) A.friendVol = +e.target.value; };
 try { $('nick').value = localStorage.getItem('tm_nick') || ''; } catch (e) {}
 
+// ======================= GRAPHICS QUALITY =======================
+// low: no shadows and fewer pixels; medium: plain shadows at native size; high: soft shadows, sharper picture
+const GFX = { q: 'high' };
+function applyGfx(q) {
+  if (!['low', 'mid', 'high'].includes(q)) q = 'high';
+  GFX.q = q; try { localStorage.setItem('tm_gfx', q); } catch (e) {}
+  renderer.setPixelRatio(q === 'low' ? 0.75 : q === 'mid' ? 1 : Math.min(devicePixelRatio, TOUCH ? 1 : 1.5));
+  renderer.setSize(innerWidth, innerHeight);
+  const sh = q !== 'low', type = q === 'high' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap, ms = q === 'high' && !TOUCH ? 1024 : 512;
+  if (flash.shadow.mapSize.x !== ms) { flash.shadow.mapSize.set(ms, ms); if (flash.shadow.map) { flash.shadow.map.dispose(); flash.shadow.map = null; } }
+  if (renderer.shadowMap.enabled !== sh || renderer.shadowMap.type !== type) {
+    renderer.shadowMap.enabled = sh; renderer.shadowMap.type = type; flash.castShadow = sh;
+    scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });   // shaders rebuild once, now
+  }
+  document.querySelectorAll('.gfxSel').forEach(s => { s.value = q; });
+}
+document.querySelectorAll('.gfxSel').forEach(s => { s.onchange = () => { applyGfx(s.value); s.blur(); }; s.onkeydown = e => e.stopPropagation(); });
+{ let q = null; try { q = localStorage.getItem('tm_gfx'); } catch (e) {} applyGfx(q || (GPU_SOFT ? 'low' : 'high')); }
+
 // ======================= LOOP =======================
 camera.position.set(EXIT_X, EYE, 1.6); camera.rotation.set(0.02, Math.PI / 2, 0);
 let last = performance.now();
@@ -2995,7 +3028,12 @@ function frame(nowMs) {
   logic(dt, nowMs / 1000);
   updateListener();
   renderer.render(scene, camera);
+  // F3: frames per second, the slowest frame in the last second, and the chip that draws
+  const F = FPS; F.n++; if (F.prev) F.gap = Math.max(F.gap, nowMs - F.prev); F.prev = nowMs;
+  if (nowMs - F.t0 >= 1000) { if (!$('fps').hidden) $('fps').textContent = `${F.n} FPS · max ${Math.round(F.gap)} ms · ${GPU}`; F.n = 0; F.gap = 0; F.t0 = nowMs; }
 }
+const FPS = { n: 0, t0: 0, gap: 0, prev: 0 };
+$('gpuWarn').hidden = !GPU_SOFT;
 requestAnimationFrame(frame);
 // a hidden tab gets no animation frames: keep the shared game (and, on the host, the monster) running anyway
 setInterval(() => {
