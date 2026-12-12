@@ -2317,6 +2317,12 @@ function toTitle() {
 $('ghostBtn').onclick = beginGhost; $('menuBtn').onclick = toTitle;
 $('startBtn').onclick = begin; $('retryBtn').onclick = again; $('againBtn').onclick = again;
 $('resumeBtn').onclick = () => { $('pause').hidden = true; G.paused = false; if (!TOUCH) lock(); };
+// crouching on Ctrl while walking on W is Ctrl+W, which closes a browser tab: during a game the browser asks first
+// (not in the desktop exe, where this would silently stop the window from closing)
+addEventListener('beforeunload', e => {
+  if (/Electron/.test(navigator.userAgent)) return;
+  if (G.state === 'play' || G.state === 'dying' || G.state === 'escape' || NET.on) { e.preventDefault(); e.returnValue = ''; return ''; }
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden && !NET.on) pauseGame(); });
 renderer.domElement.addEventListener('click', () => { if (G.state === 'play' && document.pointerLockElement !== renderer.domElement) lock(); });
 document.addEventListener('pointerlockchange', () => {
