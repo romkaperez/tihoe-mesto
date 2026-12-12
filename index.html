@@ -1326,20 +1326,16 @@ function initAudio() {
   if (A.ctx) { A.ctx.resume(); startOutput(); return; }
   // fixed 48 kHz, the same rate the microphone is opened at, so Chrome never has to switch the device into a call mode
   const AC = window.AudioContext || window.webkitAudioContext;
-  let C; try { C = new AC({ sampleRate: 48000 }); } catch (e) { C = new AC(); }
+  let C; try { C = new AC({ sampleRate: 48000, latencyHint: 'interactive' }); } catch (e) { try { C = new AC({ latencyHint: 'interactive' }); } catch (e2) { C = new AC(); } }
   A.ctx = C;
   // every game sound goes through one master gain and then a gentle limiter, so the louder mix never clips
   A.master = C.createGain(); A.master.gain.value = MASTER_BASE * (MIC.on ? MIC_BOOST : 1);
   const comp = C.createDynamicsCompressor();
   comp.threshold.value = -6; comp.knee.value = 6; comp.ratio.value = 12; comp.attack.value = 0.003; comp.release.value = 0.25;
   A.master.connect(comp);
-  // the finished mix leaves through a hidden <audio> element instead of the context's own output:
-  // Chrome turns a tab's AudioContext output down while the microphone is captured, but not a media element
-  if (C.createMediaStreamDestination) {
-    A.dest = C.createMediaStreamDestination(); comp.connect(A.dest);
-    A.outEl = new Audio(); A.outEl.srcObject = A.dest.stream; A.outEl.autoplay = true;
-    startOutput();
-  } else comp.connect(C.destination);
+  // straight to the speakers: a hidden <audio> element avoided Windows' ducking but made every sound ~0.2 s late;
+  // the ducking is made up for by MIC_BOOST instead
+  comp.connect(C.destination);
   A.outAn = C.createAnalyser(); A.outAn.fftSize = 1024; A.outBuf = new Float32Array(1024); comp.connect(A.outAn);   // game's own output level (to ignore it in the mic)
   const len = C.sampleRate * 2, b = C.createBuffer(1, len, C.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
@@ -2392,7 +2388,7 @@ const MIC = { on: false, an: null, buf: null, base: null, calib: 0, lvl: 0, cd: 
 // Bluetooth headset mics switch Windows into "hands-free" mode, which makes all game sound quiet and muffled.
 const HEADSET_RE = /hands-?free|headset|гарнитур|ag audio|телефон/i;
 // Chrome turns the tab's output down while the microphone is captured: make up for it while the mic is live
-const MASTER_BASE = 0.9, MIC_BOOST = 1;   // was 2.2 to make up for Chrome's ducking; the <audio> output avoids the ducking
+const MASTER_BASE = 0.9, MIC_BOOST = 2.2;   // makes up for Windows turning the game down while the microphone is captured
 function applyMicGain() { if (A.master) A.master.gain.setTargetAtTime(MASTER_BASE * (MIC.on ? MIC_BOOST : 1), A.ctx.currentTime, 0.05); }
 async function openMic(deviceId) {
   const audio = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1, sampleRate: 48000 };
